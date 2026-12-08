@@ -176,10 +176,10 @@ grep -rn "release-approved" --include="*.ts" --include="*.js" . | grep -v node_m
 
 ### 1. Scope and baseline
 
-For a diff, find the merge base and extract only **added or changed** comment lines:
+For a diff, find the merge base with the base branch (`<base>`: the PR's base branch, or the repo's default branch when there is no PR) and extract only **added or changed** comment lines:
 
 ```bash
-BASE=$(git merge-base HEAD origin/main)
+BASE=$(git merge-base HEAD origin/<base>)
 git diff "$BASE"...HEAD -- ':!**/*-snapshot.json' ':!**/*.lock' \
   | grep -E "^\+\s*(//|#|\*)" | sed 's/^+//' | wc -w
 ```
